@@ -1,11 +1,23 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar, Heart, ArrowRight } from "lucide-react";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Calendar, Heart, ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+const condolenceSchema = z.object({
+  name: z.string().trim().min(2, "Name must be at least 2 characters").max(100, "Name must be less than 100 characters"),
+  message: z.string().trim().min(10, "Message must be at least 10 characters").max(1000, "Message must be less than 1000 characters"),
+});
+
+type CondolenceFormData = z.infer<typeof condolenceSchema>;
 
 const obituaries = [
   {
@@ -33,23 +45,58 @@ const obituaries = [
 
 const Obituaries = () => {
   const [selectedObituary, setSelectedObituary] = useState<number | null>(null);
-  const [condolence, setCondolence] = useState({ name: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleCondolenceSubmit = (e: React.FormEvent, obituaryName: string) => {
-    e.preventDefault();
+  const form = useForm<CondolenceFormData>({
+    resolver: zodResolver(condolenceSchema),
+    defaultValues: {
+      name: "",
+      message: "",
+    },
+  });
+
+  const handleCondolenceSubmit = async (data: CondolenceFormData, obituaryName: string) => {
+    setIsSubmitting(true);
     
-    // Create mailto link with condolence
-    const mailtoLink = `mailto:cloud.pixelfrost@gmail.com?subject=${encodeURIComponent(`Condolence for ${obituaryName}`)}&body=${encodeURIComponent(
-      `From: ${condolence.name}\n\nCondolence Message:\n${condolence.message}`
-    )}`;
-    
-    window.open(mailtoLink, '_blank');
-    
-    toast({
-      title: "Condolence Prepared",
-      description: "Your email client has been opened with your message. Please send to complete.",
-    });
-    setCondolence({ name: "", message: "" });
+    try {
+      const { error } = await supabase.functions.invoke('send-email', {
+        body: {
+          type: 'condolence',
+          name: data.name,
+          email: '',
+          message: data.message,
+          obituaryName: obituaryName,
+        },
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Condolence Sent",
+        description: "Thank you for sharing your message of comfort.",
+      });
+      
+      form.reset();
+      setSelectedObituary(null);
+    } catch (error: any) {
+      console.error("Error sending condolence:", error);
+      toast({
+        title: "Error",
+        description: "Failed to send condolence. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleObituaryToggle = (id: number) => {
+    if (selectedObituary === id) {
+      setSelectedObituary(null);
+    } else {
+      setSelectedObituary(id);
+      form.reset();
+    }
   };
 
   return (
@@ -109,7 +156,7 @@ const Obituaries = () => {
 
                       <Button
                         variant="outline"
-                        onClick={() => setSelectedObituary(selectedObituary === obituary.id ? null : obituary.id)}
+                        onClick={() => handleObituaryToggle(obituary.id)}
                       >
                         <Heart className="w-4 h-4" />
                         {selectedObituary === obituary.id ? "Hide Condolence Form" : "Leave a Condolence"}
@@ -121,30 +168,51 @@ const Obituaries = () => {
                           <h3 className="font-serif text-lg font-semibold text-foreground mb-4">
                             Share Your Condolences
                           </h3>
-                          <form onSubmit={(e) => handleCondolenceSubmit(e, obituary.name)} className="space-y-4">
-                            <div className="space-y-2">
-                              <label className="text-sm font-medium text-foreground">Your Name</label>
-                              <Input
-                                value={condolence.name}
-                                onChange={(e) => setCondolence({ ...condolence, name: e.target.value })}
-                                placeholder="Enter your name"
-                                required
+                          <Form {...form}>
+                            <form onSubmit={form.handleSubmit((data) => handleCondolenceSubmit(data, obituary.name))} className="space-y-4">
+                              <FormField
+                                control={form.control}
+                                name="name"
+                                render={({ field }) => (
+                                  <FormItem>
+                                    <FormLabel>Your Name *</FormLabel>
+                                    <FormControl>
+                                      <Input placeholder="Enter your name" disabled={isSubmitting} {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )}
                               />
-                            </div>
-                            <div className="space-y-2">
-                              <label className="text-sm font-medium text-foreground">Your Message</label>
-                              <Textarea
-                                value={condolence.message}
-                                onChange={(e) => setCondolence({ ...condolence, message: e.target.value })}
-                                placeholder="Share a memory or message of comfort..."
-                                rows={4}
-                                required
+                              <FormField
+                                control={form.control}
+                                name="message"
+                                render={({ field }) => (
+                                  <FormItem>
+                                    <FormLabel>Your Message *</FormLabel>
+                                    <FormControl>
+                                      <Textarea
+                                        placeholder="Share a memory or message of comfort..."
+                                        rows={4}
+                                        disabled={isSubmitting}
+                                        {...field}
+                                      />
+                                    </FormControl>
+                                    <FormMessage />
+                                  </FormItem>
+                                )}
                               />
-                            </div>
-                            <Button type="submit">
-                              Submit Condolence
-                            </Button>
-                          </form>
+                              <Button type="submit" disabled={isSubmitting}>
+                                {isSubmitting ? (
+                                  <>
+                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                    Sending...
+                                  </>
+                                ) : (
+                                  "Submit Condolence"
+                                )}
+                              </Button>
+                            </form>
+                          </Form>
                         </div>
                       )}
                     </div>

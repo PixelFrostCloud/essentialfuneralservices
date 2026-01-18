@@ -1,39 +1,45 @@
 import { useState } from "react";
+import africanCeremony from "@/assets/african-ceremony.jpg";
+import africanSunset from "@/assets/african-sunset.jpg";
+import africanLandscape from "@/assets/african-landscape.jpg";
+import africanFlowers from "@/assets/african-flowers.jpg";
+import africanNature from "@/assets/african-nature.jpg";
 import heroImage from "@/assets/hero-chapel.jpg";
-import gardenImage from "@/assets/memorial-garden.jpg";
-import flowersImage from "@/assets/gallery-flowers.jpg";
-import candlesImage from "@/assets/gallery-candles.jpg";
-import chapelImage from "@/assets/gallery-chapel.jpg";
 
 const galleryImages = [
   {
-    src: heroImage,
-    alt: "Our main chapel with beautiful stained glass",
-    category: "Chapel",
+    src: africanCeremony,
+    alt: "Traditional African ceremony",
+    category: "Ceremonies",
   },
   {
-    src: gardenImage,
-    alt: "Peaceful memorial garden",
-    category: "Gardens",
+    src: africanSunset,
+    alt: "Beautiful African sunset",
+    category: "Nature",
   },
   {
-    src: flowersImage,
-    alt: "Beautiful floral arrangements",
+    src: africanLandscape,
+    alt: "Serene African landscape",
+    category: "Nature",
+  },
+  {
+    src: africanFlowers,
+    alt: "Vibrant African flowers",
     category: "Flowers",
   },
   {
-    src: candlesImage,
-    alt: "Memorial candles",
-    category: "Memorial",
+    src: africanNature,
+    alt: "Peaceful African wildlife",
+    category: "Nature",
   },
   {
-    src: chapelImage,
-    alt: "Chapel interior with natural light",
+    src: heroImage,
+    alt: "Our memorial chapel",
     category: "Chapel",
   },
 ];
 
-const categories = ["All", "Chapel", "Gardens", "Flowers", "Memorial"];
+const categories = ["All", "Ceremonies", "Nature", "Flowers", "Chapel"];
 
 const Gallery = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");

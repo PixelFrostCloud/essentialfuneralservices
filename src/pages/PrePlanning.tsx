@@ -1,10 +1,25 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Check, Shield, Heart, Clock } from "lucide-react";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Check, Shield, Heart, Clock, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { sendEmail } from "@/lib/sendEmail";
+
+const prePlanningSchema = z.object({
+  firstName: z.string().trim().min(2, "First name must be at least 2 characters").max(50, "First name must be less than 50 characters"),
+  lastName: z.string().trim().min(2, "Last name must be at least 2 characters").max(50, "Last name must be less than 50 characters"),
+  email: z.string().trim().email("Please enter a valid email address").max(255, "Email must be less than 255 characters"),
+  phone: z.string().trim().max(20, "Phone number is too long").optional().or(z.literal("")),
+  message: z.string().trim().max(2000, "Message must be less than 2000 characters").optional().or(z.literal("")),
+});
+
+type PrePlanningFormData = z.infer<typeof prePlanningSchema>;
 
 const benefits = [
   {
@@ -25,38 +40,50 @@ const benefits = [
 ];
 
 const PrePlanning = () => {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    preferredContact: "email",
-    message: "",
-  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Create mailto link with form data
-    const mailtoLink = `mailto:cloud.pixelfrost@gmail.com?subject=${encodeURIComponent("Pre-Planning Inquiry")}&body=${encodeURIComponent(
-      `Name: ${formData.firstName} ${formData.lastName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nPreferred Contact: ${formData.preferredContact}\n\nMessage:\n${formData.message}`
-    )}`;
-    
-    window.open(mailtoLink, '_blank');
-    
-    toast({
-      title: "Inquiry Prepared",
-      description: "Your email client has been opened with the inquiry. Please send to complete.",
-    });
-    
-    setFormData({
+  const form = useForm<PrePlanningFormData>({
+    resolver: zodResolver(prePlanningSchema),
+    defaultValues: {
       firstName: "",
       lastName: "",
       email: "",
       phone: "",
-      preferredContact: "email",
       message: "",
-    });
+    },
+  });
+
+  const onSubmit = async (data: PrePlanningFormData) => {
+    setIsSubmitting(true);
+    
+    try {
+      const result = await sendEmail({
+        type: 'preplanning',
+        name: `${data.firstName} ${data.lastName}`,
+        email: data.email,
+        phone: data.phone || '',
+        subject: 'Pre-Planning Inquiry',
+        message: data.message || '',
+      });
+
+      if (!result.success) throw new Error('Failed to send email');
+
+      toast({
+        title: "Request Submitted",
+        description: "Thank you for your interest! We'll contact you shortly to schedule your consultation.",
+      });
+      
+      form.reset();
+    } catch (error: any) {
+      console.error("Error sending request:", error);
+      toast({
+        title: "Error",
+        description: "Failed to submit request. Please try again or call us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -147,61 +174,94 @@ const PrePlanning = () => {
 
             <Card className="bg-card border-border/50">
               <CardContent className="p-8">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground">First Name</label>
-                      <Input
-                        value={formData.firstName}
-                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                        placeholder="Enter your first name"
-                        required
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="firstName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>First Name *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your first name" disabled={isSubmitting} {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="lastName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Last Name *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your last name" disabled={isSubmitting} {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
                       />
                     </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground">Last Name</label>
-                      <Input
-                        value={formData.lastName}
-                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                        placeholder="Enter your last name"
-                        required
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email *</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="Enter your email" disabled={isSubmitting} {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Phone</FormLabel>
+                            <FormControl>
+                              <Input type="tel" placeholder="Enter your phone number" disabled={isSubmitting} {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
                       />
                     </div>
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground">Email</label>
-                      <Input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="Enter your email"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-foreground">Phone</label>
-                      <Input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="Enter your phone number"
-                      />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-foreground">Message (Optional)</label>
-                    <Textarea
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell us a bit about what you're looking for..."
-                      rows={4}
+                    <FormField
+                      control={form.control}
+                      name="message"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Message (Optional)</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Tell us a bit about what you're looking for..."
+                              rows={4}
+                              disabled={isSubmitting}
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
                     />
-                  </div>
-                  <Button type="submit" size="lg" className="w-full">
-                    Request Consultation
-                  </Button>
-                </form>
+                    <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          Submitting...
+                        </>
+                      ) : (
+                        "Request Consultation"
+                      )}
+                    </Button>
+                  </form>
+                </Form>
               </CardContent>
             </Card>
           </div>

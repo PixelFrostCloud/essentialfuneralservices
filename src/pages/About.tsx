@@ -55,7 +55,7 @@ const About = () => {
               Our Story
             </span>
             <h1 className="text-4xl md:text-5xl font-serif text-primary-foreground mb-6">
-              About Eternal Grace
+              About Essential Funeral Services
             </h1>
             <p className="text-primary-foreground/80 text-lg leading-relaxed">
               For over 50 years, we have been honored to serve families in their time of need, providing compassionate care and meaningful tributes that celebrate life.
@@ -83,7 +83,7 @@ const About = () => {
                 A Legacy of Compassionate Care
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Founded in 1970 by the Thompson family, Eternal Grace Funeral Services began with a simple mission: to provide families with dignified, personalized funeral services during their most difficult moments.
+                Founded in 1970 by the Thompson family, Essential Funeral Services began with a simple mission: to provide families with dignified, personalized funeral services during their most difficult moments.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 What started as a small family-owned funeral home has grown into a trusted institution in our community, yet we've never lost sight of our founding principles. Every family we serve receives the same personal attention and compassionate care that has defined us for over five decades.

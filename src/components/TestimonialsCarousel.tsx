@@ -8,7 +8,7 @@ const testimonials = [
   {
     name: "Sarah Mitchell",
     relation: "Daughter",
-    quote: "The team at Eternal Grace helped us through the most difficult time in our lives with such compassion and professionalism. They truly honored my father's memory.",
+    quote: "The team at Essential Funeral Services helped us through the most difficult time in our lives with such compassion and professionalism. They truly honored my father's memory.",
     rating: 5,
   },
   {

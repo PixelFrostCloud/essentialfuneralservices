@@ -24,8 +24,11 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
-            <img src={Logo} alt="Essential Funeral Services" className="h-12 w-auto object-contain" />
-            
+            <img src={Logo} alt="Essential Funeral Services Logo" className="w-auto h-12 object-contain" />
+            {/* <div className="flex flex-col">
+              <span className="font-serif text-xl font-semibold text-foreground">Essential Funeral Services</span>
+              <span className="text-xs text-muted-foreground tracking-widest uppercase"></span>
+            </div> */}
           </Link>
 
           {/* Desktop Navigation */}
@@ -47,9 +50,9 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-4">
-            <a href="tel:+1234567890" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+            <a href="tel:+256758201998" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
               <Phone className="w-4 h-4" />
-              <span>(123) 456-7890</span>
+              <span>0758201998</span>
             </a>
             <Button asChild>
               <Link to="/contact">Contact Us</Link>
@@ -85,9 +88,9 @@ const Navbar = () => {
                 </Link>
               ))}
               <div className="pt-4 border-t border-border mt-2">
-                <a href="tel:+1234567890" className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground">
+                <a href="tel:+256758201998" className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground">
                   <Phone className="w-4 h-4" />
-                  <span>(123) 456-7890</span>
+                  <span>0758201998</span>
                 </a>
               </div>
             </div>
