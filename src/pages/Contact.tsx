@@ -292,19 +292,19 @@ const Contact = () => {
               Visit Our Location
             </h2>
             <p className="text-muted-foreground">
-              We're conveniently located in the heart of Serenity City
+              We're conveniently located in Kiruddu, Kampala - Just off Salaama Road opposite Kiruddu Hospital
             </p>
           </div>
           <div className="aspect-[16/9] max-h-[500px] rounded-lg overflow-hidden shadow-medium">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2412648718453!2d-73.98823492346177!3d40.75667657138529!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1702850000000!5m2!1sen!2sus"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.2345!2d32.5789!3d0.3298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbc7e8ad2d01f%3A0x2c5e5e5e5e5e5e!2sKiruddu%20Hospital%2C%20Kampala%2C%20Uganda!5e0!3m2!1sen!2sus!4v1705600000000!5m2!1sen!2sus"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Our Location"
+              title="Essential Funeral Services - Kiruddu Location"
             />
           </div>
         </div>
