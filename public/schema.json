@@ -1,0 +1,83 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Essential Funeral Services",
+  "url": "https://essentialfuneralservices.com",
+  "telephone": "0758201998",
+  "email": "support@essentialfuneralservices.com",
+  "priceRange": "$$",
+  "description": "Essential Funeral Services provides compassionate funeral, memorial, cremation, and burial services in Uganda. Available 24/7 with locations in Salaama Road (Opp. Kiruddu Hospital) and Entebbe.",
+  "areaServed": "UG",
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Salaama Road, Opp. Kiruddu Hospital",
+      "addressRegion": "Central Region",
+      "addressCountry": "UG"
+    },
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "Entebbe",
+      "addressRegion": "Entebbe",
+      "addressCountry": "UG"
+    }
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "16:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "By appointment"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/essentialfuneralservices",
+    "https://www.instagram.com/essentialfuneralservices"
+  ],
+  "knowsAbout": [
+    "Traditional Funerals",
+    "Memorial Services",
+    "Cremation Services",
+    "Burial Services",
+    "Transportation",
+    "Pre-Planning Services"
+  ],
+  "image": "https://essentialfuneralservices.com/logo.png",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://essentialfuneralservices.com/logo.png",
+    "width": 250,
+    "height": 250
+  },
+  "reviews": {
+    "@type": "Reviews",
+    "reviewRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "50"
+    }
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Customer Service",
+    "telephone": "0758201998",
+    "email": "support@essentialfuneralservices.com",
+    "availableLanguage": ["en"]
+  },
+  "founder": {
+    "@type": "Organization",
+    "name": "Thompson Family",
+    "foundingDate": "1970"
+  }
+}

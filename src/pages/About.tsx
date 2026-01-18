@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Heart, Award, Users, Clock, ArrowRight } from "lucide-react";
 import gardenImage from "@/assets/memorial-garden.jpg";
@@ -45,6 +46,12 @@ const team = [
 ];
 
 const About = () => {
+  useEffect(() => {
+    document.title = "About Essential Funeral Services | Our Story and Values";
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", "Learn about Essential Funeral Services - serving families with dignity and compassion since 1970. Meet our experienced team dedicated to honoring your loved ones.");
+  }, []);
+
   return (
     <main className="pt-20">
       {/* Hero Section */}

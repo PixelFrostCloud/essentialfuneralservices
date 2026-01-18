@@ -54,6 +54,12 @@ const Index = () => {
   const [scrollY, setScrollY] = useState(0);
 
   useEffect(() => {
+    document.title = "Essential Funeral Services | Honoring Life With Dignity and Care";
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", "Professional funeral services in Uganda. Offering traditional funerals, cremation, memorial services, and pre-planning options. Available 24/7. Call 0758201998.");
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);

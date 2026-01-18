@@ -1,14 +1,22 @@
+# Robots.txt for Essential Funeral Services
+# https://essentialfuneralservices.com
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /.env
+Disallow: /node_modules
+
+# Specific rules for search engines
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
-Allow: /
+# Sitemap
+Sitemap: https://essentialfuneralservices.com/sitemap.xml
 
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: *
-Allow: /
+# Crawl delay for respectful indexing
+Crawl-delay: 1
