@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Heart, Award, Users, Clock, ArrowRight } from "lucide-react";
 import gardenImage from "@/assets/memorial-garden.jpg";
+import chapelInterior02 from "@/assets/chapel-interior-02.jpeg";
+import floralArrangements02 from "@/assets/floral-arrangements-02.jpeg";
 
 const values = [
   {
@@ -29,19 +31,9 @@ const values = [
 
 const team = [
   {
-    name: "Margaret Thompson",
-    role: "Funeral Director",
-    bio: "With over 25 years of experience, Margaret leads our team with compassion and dedication.",
-  },
-  {
-    name: "James Wilson",
-    role: "Senior Funeral Counselor",
-    bio: "James specializes in helping families create meaningful and personalized memorial services.",
-  },
-  {
-    name: "Sarah Chen",
-    role: "Pre-Planning Specialist",
-    bio: "Sarah guides families through the pre-planning process with care and attention to detail.",
+    name: "Mawande John",
+    role: "Sales Manager",
+    bio: "With over 10 years of experience in the funeral services industry, Mawande brings dedication and expertise to every client interaction. His passion for helping families during their most difficult times drives him to provide exceptional service and compassionate guidance.",
   },
 ];
 
@@ -49,7 +41,7 @@ const About = () => {
   useEffect(() => {
     document.title = "About Essential Funeral Services | Our Story and Values";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Learn about Essential Funeral Services - serving families with dignity and compassion since 1970. Meet our experienced team dedicated to honoring your loved ones.");
+    if (meta) meta.setAttribute("content", "Learn about Essential Funeral Services - serving families with dignity and compassion since 2015. Meet our experienced team dedicated to honoring your loved ones.");
   }, []);
 
   return (
@@ -65,7 +57,7 @@ const About = () => {
               About Essential Funeral Services
             </h1>
             <p className="text-primary-foreground/80 text-lg leading-relaxed">
-              For over 50 years, we have been honored to serve families in their time of need, providing compassionate care and meaningful tributes that celebrate life.
+              For over 10 years, we have been honored to serve families in their time of need, providing compassionate care and meaningful tributes that celebrate life.
             </p>
           </div>
         </div>
@@ -90,10 +82,10 @@ const About = () => {
                 A Legacy of Compassionate Care
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Founded in 1970 by the Thompson family, Essential Funeral Services began with a simple mission: to provide families with dignified, personalized funeral services during their most difficult moments.
+                Founded in 2015 by the Thompson family, Essential Funeral Services began with a simple mission: to provide families with dignified, personalized funeral services during their most difficult moments.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                What started as a small family-owned funeral home has grown into a trusted institution in our community, yet we've never lost sight of our founding principles. Every family we serve receives the same personal attention and compassionate care that has defined us for over five decades.
+                What started as a small family-owned funeral home has grown into a trusted institution in our community, yet we've never lost sight of our founding principles. Every family we serve receives the same personal attention and compassionate care that has defined us for over a decade.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Today, we continue to honor our heritage while embracing modern approaches to memorialization, ensuring we can serve families of all backgrounds, beliefs, and traditions.
@@ -128,7 +120,7 @@ const About = () => {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
             {values.map((value) => (
               <div key={value.title} className="text-center space-y-4">
                 <div className="w-16 h-16 rounded-full bg-lavender flex items-center justify-center mx-auto">
@@ -139,6 +131,24 @@ const About = () => {
               </div>
             ))}
           </div>
+
+          {/* Values Image Gallery */}
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-medium">
+              <img
+                src={chapelInterior02}
+                alt="Beautiful chapel interior with comfortable seating"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div className="aspect-[4/3] rounded-lg overflow-hidden shadow-medium">
+              <img
+                src={floralArrangements02}
+                alt="Elegant floral arrangements for ceremonies"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -148,26 +158,28 @@ const About = () => {
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-gold font-medium text-sm tracking-widest uppercase">Our Team</span>
             <h2 className="text-3xl md:text-4xl font-serif text-foreground mt-4 mb-6">
-              Meet Our Caring Staff
+              Meet Our Leadership
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Our experienced team is dedicated to providing you with the highest level of care and support.
+              Our dedicated professional is committed to providing you with exceptional service and compassionate support.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {team.map((member) => (
-              <div key={member.name} className="bg-card rounded-lg p-8 text-center shadow-soft hover:shadow-medium transition-shadow">
-                <div className="w-24 h-24 rounded-full bg-lavender flex items-center justify-center mx-auto mb-6">
-                  <span className="font-serif text-3xl text-primary font-semibold">
-                    {member.name.split(' ').map(n => n[0]).join('')}
-                  </span>
+          <div className="flex justify-center">
+            <div className="max-w-sm w-full">
+              {team.map((member) => (
+                <div key={member.name} className="bg-card rounded-lg p-8 text-center shadow-medium hover:shadow-lg transition-shadow duration-300">
+                  <div className="w-32 h-32 rounded-full bg-gradient-to-br from-lavender to-gold/20 flex items-center justify-center mx-auto mb-8 shadow-medium">
+                    <span className="font-serif text-4xl text-primary font-semibold">
+                      {member.name.split(' ').map(n => n[0]).join('')}
+                    </span>
+                  </div>
+                  <h3 className="font-serif text-2xl font-semibold text-foreground mb-2">{member.name}</h3>
+                  <p className="text-gold text-sm font-medium tracking-wide mb-6 uppercase">{member.role}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{member.bio}</p>
                 </div>
-                <h3 className="font-serif text-xl font-semibold text-foreground mb-1">{member.name}</h3>
-                <p className="text-gold text-sm font-medium mb-4">{member.role}</p>
-                <p className="text-muted-foreground text-sm leading-relaxed">{member.bio}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>

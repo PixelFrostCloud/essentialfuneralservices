@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Check, Shield, Heart, Clock, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { sendEmail } from "@/lib/sendEmail";
+import servicePreparation from "@/assets/service-preparation.jpeg";
 
 const prePlanningSchema = z.object({
   firstName: z.string().trim().min(2, "First name must be at least 2 characters").max(50, "First name must be less than 50 characters"),

@@ -11,12 +11,20 @@ import {
   ArrowRight,
   Check
 } from "lucide-react";
+import chapelInterior01 from "@/assets/chapel-interior-01.jpeg";
+import floralArrangements01 from "@/assets/floral-arrangements-01.jpeg";
+import memorialSetup01 from "@/assets/memorial-setup-01.jpeg";
+import receptionArea from "@/assets/reception-area.jpeg";
+import serviceHall01 from "@/assets/service-hall-01.jpeg";
+import gatheringSpace from "@/assets/gathering-space.jpeg";
 
 const services = [
   {
     icon: Church,
     title: "Traditional Funerals",
     description: "A complete traditional funeral service honoring your loved one's life with dignity and respect.",
+    image: chapelInterior01,
+    imageAlt: "Beautiful chapel interior for traditional funerals",
     features: [
       "Professional funeral direction",
       "Chapel or church service",
@@ -30,6 +38,8 @@ const services = [
     icon: Flower2,
     title: "Memorial Services",
     description: "A personalized celebration of life tailored to reflect your loved one's unique personality and legacy.",
+    image: floralArrangements01,
+    imageAlt: "Elegant floral arrangements for memorial services",
     features: [
       "Customized ceremony planning",
       "Photo and video tributes",
@@ -43,6 +53,8 @@ const services = [
     icon: Heart,
     title: "Cremation Services",
     description: "Respectful cremation options with various memorialization possibilities to honor your loved one.",
+    image: memorialSetup01,
+    imageAlt: "Peaceful memorial setup for cremation services",
     features: [
       "Direct cremation",
       "Cremation with memorial service",
@@ -56,6 +68,8 @@ const services = [
     icon: Users,
     title: "Burial Services",
     description: "Traditional burial arrangements handled with care, supporting your family through every detail.",
+    image: receptionArea,
+    imageAlt: "Reception area for family gatherings",
     features: [
       "Cemetery coordination",
       "Casket selection",
@@ -69,6 +83,8 @@ const services = [
     icon: Car,
     title: "Transportation Services",
     description: "Dignified transportation for your loved one, whether locally or across greater distances.",
+    image: serviceHall01,
+    imageAlt: "Professional service hall for arrangements",
     features: [
       "Local transportation",
       "Long-distance transfers",
@@ -82,6 +98,8 @@ const services = [
     icon: ClipboardList,
     title: "Pre-Planning Services",
     description: "Plan ahead to ensure your wishes are honored and to ease the burden on your family.",
+    image: gatheringSpace,
+    imageAlt: "Comfortable gathering space for consultations",
     features: [
       "Personal consultation",
       "Service customization",
@@ -152,9 +170,11 @@ const Services = () => {
                       </div>
                     </div>
                     <div className={`bg-lavender/50 flex items-center justify-center min-h-[300px] lg:min-h-full ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                      <div className="w-32 h-32 rounded-full bg-lavender flex items-center justify-center">
-                        <service.icon className="w-16 h-16 text-primary/60" />
-                      </div>
+                      <img 
+                        src={service.image}
+                        alt={service.imageAlt}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   </div>
                 </CardContent>

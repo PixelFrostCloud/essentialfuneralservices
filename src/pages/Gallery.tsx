@@ -5,8 +5,104 @@ import africanLandscape from "@/assets/african-landscape.jpg";
 import africanFlowers from "@/assets/african-flowers.jpg";
 import africanNature from "@/assets/african-nature.jpg";
 import heroImage from "@/assets/hero-chapel.jpg";
+import chapelInterior01 from "@/assets/chapel-interior-01.jpeg";
+import chapelInterior02 from "@/assets/chapel-interior-02.jpeg";
+import floralArrangements01 from "@/assets/floral-arrangements-01.jpeg";
+import floralArrangements02 from "@/assets/floral-arrangements-02.jpeg";
+import serviceHall01 from "@/assets/service-hall-01.jpeg";
+import serviceHall02 from "@/assets/service-hall-02.jpeg";
+import memorialSetup01 from "@/assets/memorial-setup-01.jpeg";
+import memorialSetup02 from "@/assets/memorial-setup-02.jpeg";
+import chapelSeating from "@/assets/chapel-seating.jpeg";
+import floralEntrance from "@/assets/floral-entrance.jpeg";
+import memorialGardenSetup from "@/assets/memorial-garden-setup.jpeg";
+import chapelExterior from "@/assets/chapel-exterior.jpeg";
+import gatheringSpace from "@/assets/gathering-space.jpeg";
+import lightingSetup from "@/assets/lighting-setup.jpeg";
+import receptionArea from "@/assets/reception-area.jpeg";
+import servicePreparation from "@/assets/service-preparation.jpeg";
 
 const galleryImages = [
+  {
+    src: chapelInterior01,
+    alt: "Beautiful chapel interior",
+    category: "Chapel",
+  },
+  {
+    src: chapelInterior02,
+    alt: "Chapel interior with seating",
+    category: "Chapel",
+  },
+  {
+    src: floralArrangements01,
+    alt: "Elegant floral arrangements",
+    category: "Flowers",
+  },
+  {
+    src: floralArrangements02,
+    alt: "Premium floral decorations",
+    category: "Flowers",
+  },
+  {
+    src: serviceHall01,
+    alt: "Spacious service hall",
+    category: "Facilities",
+  },
+  {
+    src: serviceHall02,
+    alt: "Service hall prepared for gathering",
+    category: "Facilities",
+  },
+  {
+    src: memorialSetup01,
+    alt: "Memorial setup and arrangement",
+    category: "Ceremonies",
+  },
+  {
+    src: memorialSetup02,
+    alt: "Peaceful memorial setting",
+    category: "Ceremonies",
+  },
+  {
+    src: chapelSeating,
+    alt: "Comfortable chapel seating",
+    category: "Chapel",
+  },
+  {
+    src: floralEntrance,
+    alt: "Welcoming floral entrance",
+    category: "Flowers",
+  },
+  {
+    src: memorialGardenSetup,
+    alt: "Memorial garden arrangement",
+    category: "Nature",
+  },
+  {
+    src: chapelExterior,
+    alt: "Chapel exterior view",
+    category: "Chapel",
+  },
+  {
+    src: gatheringSpace,
+    alt: "Family gathering space",
+    category: "Facilities",
+  },
+  {
+    src: lightingSetup,
+    alt: "Ambient lighting arrangement",
+    category: "Facilities",
+  },
+  {
+    src: receptionArea,
+    alt: "Reception and greeting area",
+    category: "Facilities",
+  },
+  {
+    src: servicePreparation,
+    alt: "Service area preparation",
+    category: "Ceremonies",
+  },
   {
     src: africanCeremony,
     alt: "Traditional African ceremony",
@@ -39,7 +135,7 @@ const galleryImages = [
   },
 ];
 
-const categories = ["All", "Ceremonies", "Nature", "Flowers", "Chapel"];
+const categories = ["All", "Chapel", "Ceremonies", "Flowers", "Facilities", "Nature"];
 
 const Gallery = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");

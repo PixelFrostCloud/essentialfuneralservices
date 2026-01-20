@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Phone, Mail, MapPin, Clock, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { sendEmail } from "@/lib/sendEmail";
+import lightingSetup from "@/assets/lighting-setup.jpeg";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(100, "Name must be less than 100 characters"),

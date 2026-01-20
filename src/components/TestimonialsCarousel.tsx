@@ -6,31 +6,31 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const testimonials = [
   {
-    name: "Sarah Mitchell",
+    name: "Amelia Kiprotich",
     relation: "Daughter",
     quote: "The team at Essential Funeral Services helped us through the most difficult time in our lives with such compassion and professionalism. They truly honored my father's memory.",
     rating: 5,
   },
   {
-    name: "Robert Johnson",
+    name: "Okello David",
     relation: "Son",
     quote: "From the first phone call to the final service, every detail was handled with care. They made a painful process as bearable as possible.",
     rating: 5,
   },
   {
-    name: "Maria Garcia",
+    name: "Namugwanya Grace",
     relation: "Wife",
     quote: "The memorial service they arranged for my husband was beautiful beyond words. Thank you for helping us say goodbye with such grace.",
     rating: 5,
   },
   {
-    name: "James Thompson",
+    name: "Kimani Joseph",
     relation: "Brother",
     quote: "During our most vulnerable moment, their team showed incredible empathy and guidance. Every detail was handled with the utmost respect.",
     rating: 5,
   },
   {
-    name: "Emily Chen",
+    name: "Fatima Nakajja",
     relation: "Daughter",
     quote: "The personalized service they provided made my mother's farewell truly special. We couldn't have asked for a more caring team.",
     rating: 5,

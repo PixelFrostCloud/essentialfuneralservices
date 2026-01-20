@@ -12,8 +12,11 @@ import {
   ArrowRight,
   Phone,
 } from "lucide-react";
-import heroImage from "@/assets/hero-chapel.jpg";
-import gardenImage from "@/assets/memorial-garden.jpg";
+import heroImage from "@/assets/african-landscape.jpg";
+import gardenImage from "@/assets/service-hall-02.jpeg";
+import chapelInterior01 from "@/assets/chapel-interior-01.jpeg";
+import floralArrangements01 from "@/assets/african-flowers.jpg";
+import gatheringSpace from "@/assets/gathering-space.jpeg";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 
 const services = [
@@ -160,7 +163,7 @@ const Index = () => {
               <div className="absolute -bottom-6 -left-6 bg-card p-6 rounded-lg shadow-medium">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center">
-                    <span className="text-primary-foreground font-serif text-2xl font-bold">50+</span>
+                    <span className="text-primary-foreground font-serif text-2xl font-bold">10+</span>
                   </div>
                   <div>
                     <p className="font-serif text-lg font-semibold text-foreground">Years of Service</p>
